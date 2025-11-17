@@ -13,7 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Initiate hooks to apply the selective settings.
  */
 class StealthGuard_Frontend {
-
 	/**
 	 * Holds plugin settings
 	 *
@@ -75,6 +74,7 @@ class StealthGuard_Frontend {
 				return new WP_Error( 'rest_disabled', __( 'REST API restricted.', 'stealthguard' ), array( 'status' => 403 ) );
 			}
 		}
+
 		return $result;
 	}
 
@@ -110,6 +110,18 @@ class StealthGuard_Frontend {
 	}
 
 	/**
+	 * Redirect failed login attempts back to custom login URL.
+	 */
+	public function handle_failed_login( $username ) {
+		$slug = trim( sanitize_text_field( $this->settings['custom_login_url'] ), '/' );
+		$url  = home_url( "/{$slug}/?login=failed" );
+
+		wp_safe_redirect( $url );
+		exit;
+	}
+
+
+	/**
 	 * Trigger hooks to redirect /wp-admin and wp-login. Also, trigger hooks to
 	 * logout idle users.
 	 *
@@ -122,7 +134,9 @@ class StealthGuard_Frontend {
 		// Protect login and admin.
 		$this->redirect_admin_login();
 
+		add_filter( 'login_errors', array( $this, 'login_error_message' ) );
 		add_action( 'template_redirect', array( $this, 'redirect_admin_login' ) );
+		add_action( 'wp_login_failed', array( $this, 'handle_failed_login' ) );
 
 		if ( is_user_logged_in() ) {
 			// Auto-logout users.
@@ -132,6 +146,18 @@ class StealthGuard_Frontend {
 				$this->timeout_idle_user();
 				add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 			}
+		}
+	}
+
+	/**
+	 * Show generic login error message.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 */
+	public function login_error_message() {
+		if ( ! empty( $this->settings['custom_login_error_messages'] ) ) {
+			return 'The User or Password you entered is incorrect.';
 		}
 	}
 
@@ -151,17 +177,31 @@ class StealthGuard_Frontend {
 			return;
 		}
 
-		/*
-		 * Show login form when accessing the custom login slug.
-		 */
 		$request = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 		$request = trim( $request, '/' );
-		if ( $request === $slug ) {
+
+		/* Load login form if accessing custom slug (with or without ?params) */
+		if ( 0 === strpos( $request, $slug ) ) {
+			global $errors;
+
+			if ( ! is_wp_error( $errors ) ) {
+				$errors = new WP_Error();
+			}
+
+			// Show error if /custom-login/?login=failed
+			if ( isset( $_GET['login'] ) && $_GET['login'] === 'failed' ) {
+				$errors->add( 'login_failed', __( 'The User or Password you entered is incorrect.' ) );
+			}
+
 			require_once ABSPATH . 'wp-login.php';
 			exit;
 		}
 
 		if ( false !== strpos( $request, 'wp-login.php' ) ) {
+			if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
+				return; // allow login to process
+			}
+
 			wp_safe_redirect( home_url( '/' ) );
 			exit;
 		}
@@ -181,6 +221,14 @@ class StealthGuard_Frontend {
 	 * @return void
 	 */
 	public function remove_metadata() {
+		// Remove REST API Links in HTTP Headers.
+		if ( ! empty( $this->settings['remove_rest_api_discovery_link'] ) ) {
+			remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+		}
+
+		/**
+		 * Remove metadata from the <head>.
+		 */
 		if ( ! empty( $this->settings['remove_wp_generator'] ) ) {
 			remove_action( 'wp_head', 'wp_generator' );
 		}
@@ -245,3 +293,5 @@ class StealthGuard_Frontend {
 		update_user_meta( $user_id, 'stealthguard_last_active', time() );
 	}
 }
+
+new StealthGuard_Frontend();

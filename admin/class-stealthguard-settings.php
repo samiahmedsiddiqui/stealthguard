@@ -41,15 +41,12 @@ class StealthGuard_Settings {
 			return;
 		}
 
-		$posted_settings = array();
-		if ( isset( $_POST['stealthguard_settings'] ) && is_array( $_POST['stealthguard_settings'] ) ) {
-			$posted_settings = sanitize_text_field( wp_unslash( $_POST['stealthguard_settings'] ) );
-		}
-
 		$settings = array();
-		if ( ! empty( $posted_settings ) ) {
-			foreach ( $posted_settings as $key => $value ) {
-				$settings[ sanitize_text_field( $key ) ] = sanitize_text_field( $value );
+		if ( isset( $_POST['stealthguard_settings'] ) && is_array( $_POST['stealthguard_settings'] ) ) {
+			if ( ! empty( $_POST['stealthguard_settings'] ) ) {
+				foreach ( $_POST['stealthguard_settings'] as $key => $value ) {
+					$settings[ sanitize_text_field( $key ) ] = sanitize_text_field( $value );
+				}
 			}
 		}
 
@@ -82,18 +79,20 @@ class StealthGuard_Settings {
 	 * @return void
 	 */
 	public static function output() {
+		StealthGuard_Settings::save_settings();
+
 		add_filter( 'admin_footer_text', array( 'StealthGuard_Admin', 'admin_footer_text' ), 1 );
 
 		$metadata_fields = array(
-			'remove_feed_links'             => __( 'Remove Feed Links', 'stealthguard' ),
-			'remove_wlwmanifest'            => __( 'Remove Windows Live Writer Manifest', 'stealthguard' ),
-			'remove_wp_generator'           => __( 'Reduces WP footprint', 'stealthguard' ),
-			'remove_shortlinks'             => __( 'Remove WordPress short link', 'stealthguard' ),
-			'remove_rsd_link'               => __( 'Remove RSD Link', 'stealthguard' ),
-			'remove_oembed_discovery'       => __( 'Remove oEmbed Discovery Tags', 'stealthguard' ),
-			'wp_oembed_add_discovery_links' => __( 'Removes REST API discovery link', 'stealthguard' ),
-			'remove_dns_prefetch'           => __( 'Remove DNS Prefetch', 'stealthguard' ),
-			'remove_site_icon'              => __( 'Remove Site Icon', 'stealthguard' ),
+			'remove_feed_links'        => __( 'Remove Feed Links', 'stealthguard' ),
+			'remove_wlwmanifest'       => __( 'Remove Windows Live Writer Manifest', 'stealthguard' ),
+			'remove_wp_generator'      => __( 'Reduces WP footprint', 'stealthguard' ),
+			'remove_shortlinks'        => __( 'Remove WordPress short link', 'stealthguard' ),
+			'remove_rsd_link'          => __( 'Remove RSD Link', 'stealthguard' ),
+			'remove_oembed_discovery'  => __( 'Remove oEmbed Discovery Tags', 'stealthguard' ),
+			'remove_rest_output_links' => __( 'Removes REST API discovery link', 'stealthguard' ),
+			'remove_dns_prefetch'      => __( 'Remove DNS Prefetch', 'stealthguard' ),
+			'remove_site_icon'         => __( 'Remove Site Icon', 'stealthguard' ),
 		);
 		$settings        = get_option( 'stealthguard_settings', array() );
 		?>
@@ -106,12 +105,6 @@ class StealthGuard_Settings {
 
 				<div class="stealthguard-section">
 					<h2><?php esc_html_e( 'Security Settings', 'stealthguard' ); ?></h2>
-
-					<div class="stealthguard-field">
-						<input type="checkbox" name="stealthguard_settings[hide_wp_version]" value="1" <?php checked( $settings['hide_wp_version'], 1 ); ?> id="hide_wp_version" />
-						<label for="hide_wp_version"><?php esc_html_e( 'Hide WordPress Version', 'stealthguard' ); ?></label>
-						<p class="stealthguard-description"><?php esc_html_e( 'Hides the WordPress version from the site source code and RSS feeds for added security.', 'stealthguard' ); ?></p>
-					</div>
 
 					<div class="stealthguard-field">
 						<input type="checkbox" name="stealthguard_settings[custom_login_error_messages]" value="1" <?php checked( $settings['custom_login_error_messages'], 1 ); ?> id="custom_login_error_messages" />
@@ -137,7 +130,7 @@ class StealthGuard_Settings {
 						<div class="stealthguard-field-inline">
 							<label for="custom_login_url"><?php esc_html_e( 'Custom Login URL', 'stealthguard' ); ?></label>
 							<div class="stealthguard-input-inline">
-								<input type="text" name="stealthguard_settings[custom_login_url]" value="<?php echo esc_attr( $settings['custom_login_url'] ); ?>" id="custom_login_url" size="50"/>
+								<input type="text" name="stealthguard_settings[custom_login_url]" value="<?php echo esc_attr( $settings['custom_login_url'] ); ?>" placeholder="dashboard" id="custom_login_url" size="50"/>
 							</div>
 							<p class="stealthguard-description"><?php esc_html_e( 'Set a custom URL for logging in to your WordPress site.', 'stealthguard' ); ?></p>
 						</div>
@@ -174,7 +167,7 @@ class StealthGuard_Settings {
 					<?php foreach ( $metadata_fields as $key => $label ) : ?>
 						<div class="stealthguard-field">
 							<input type="checkbox" name="stealthguard_settings[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $settings[ $key ], 1 ); ?> id="<?php echo esc_attr( $key ); ?>" />
-							<label for="<?php echo esc_attr( $key ); ?>"><?php esc_html( $label ); ?></label>
+							<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label>
 						</div>
 					<?php endforeach; ?>
 				</div>

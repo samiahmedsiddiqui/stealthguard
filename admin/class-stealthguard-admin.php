@@ -82,7 +82,7 @@ class StealthGuard_Admin {
 		wp_enqueue_style(
 			'stealthguard-about-style',
 			plugins_url(
-				'/assets/css/about-plugins.min.css',
+				'/assets/css/admin/about-plugins.min.css',
 				STEALTHGUARD_FILE
 			),
 			array(),
@@ -102,7 +102,7 @@ class StealthGuard_Admin {
 		wp_enqueue_style(
 			'stealthguard-settings',
 			plugins_url(
-				'/assets/css/plugin-settings.min.css',
+				'/assets/css/admin/plugin-settings.min.css',
 				STEALTHGUARD_FILE
 			),
 			array(),
@@ -148,7 +148,7 @@ class StealthGuard_Admin {
 		$contact_link  = '<a href="https://www.linkedin.com/in/sami-ahmed-siddiqui/" target="_blank">' .
 			__( 'Contact', 'stealthguard' ) .
 		'</a>';
-		$settings_link = '<a href="admin.php?page=stealthguard-settings" target="_blank">' .
+		$settings_link = '<a href="admin.php?page=stealthguard-settings">' .
 			__( 'Settings', 'stealthguard' ) .
 		'</a>';
 

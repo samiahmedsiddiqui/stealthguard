@@ -92,7 +92,6 @@ class StealthGuard {
 		$check_settings = get_option( 'stealthguard_settings', array() );
 		if ( empty( $check_settings ) ) {
 			$default_settings = array(
-				'hide_wp_version'                => 1,
 				'custom_login_error_messages'    => 1,
 				'auto_logout_time'               => 15,
 				'auto_logout_unit'               => 'minutes',

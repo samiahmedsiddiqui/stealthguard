@@ -1,0 +1,171 @@
+.stealthguard-section {
+	margin-bottom: 30px;
+	padding: 20px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	background-color: #f9f9f9;
+}
+
+.stealthguard-section hr {
+	border: 1px solid #ddd;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.stealthguard-section h2 {
+	font-size: 18px;
+	color: #333;
+	margin-bottom: 30px;
+}
+
+.stealthguard-field-inline {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 15px;
+}
+
+.stealthguard-field-inline label {
+	font-weight: 700;
+	font-size: 14px;
+	margin-bottom: 5px;
+	display: block;
+}
+
+.stealthguard-input-inline {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.stealthguard-field input[type="text"],
+.stealthguard-field input[type="number"],
+.stealthguard-field select {
+	width: 250px;
+	padding: 8px;
+	font-size: 14px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stealthguard-input-inline input[type="number"],
+.stealthguard-input-inline input[type="text"],
+.stealthguard-input-inline select {
+	width: auto;
+	min-width: 100px;
+	padding: 6px 8px;
+	font-size: 14px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stealthguard-input-inline input[type="number"] {
+	width: 80px;
+}
+
+.stealthguard-input-inline select {
+	width: 120px;
+}
+
+.stealthguard-input-inline input[type="text"]:hover,
+.stealthguard-input-inline input[type="number"]:hover,
+.stealthguard-input-inline select:hover {
+	border-color: #0073aa;
+}
+
+.stealthguard-input-inline input[type="text"]:focus,
+.stealthguard-input-inline input[type="number"]:focus,
+.stealthguard-input-inline select:focus {
+	border-color: #005177;
+	box-shadow: 0 0 5px rgba(0, 81, 119, 0.2);
+}
+
+.stealthguard-description {
+	font-size: 13px;
+	color: #666;
+	margin-top: 5px;
+	margin-left: 0;
+	font-style: italic;
+	line-height: 1.4;
+}
+
+
+.stealthguard-field {
+	margin-bottom: 20px;
+}
+
+.stealthguard-field label {
+	font-size: 14px;
+	font-weight: 700;
+	margin-bottom: 8px;
+	display: inline-block;
+}
+
+
+
+.stealthguard-field input[type="text"]:hover,
+.stealthguard-field input[type="number"]:hover,
+.stealthguard-field select:hover {
+	border-color: #0073aa;
+}
+
+.stealthguard-field input[type="text"]:focus,
+.stealthguard-field input[type="number"]:focus,
+.stealthguard-field select:focus {
+	border-color: #005177;
+	box-shadow: 0 0 5px rgba(0, 81, 119, 0.2);
+}
+
+.stealthguard-field input[type="checkbox"] {
+	margin-right: 12px;
+	vertical-align: middle;
+}
+
+.stealthguard-submit {
+	margin-top: 20px;
+}
+
+.stealthguard-clear {
+	background-color: #f7f7f7;
+	border: 1px solid #ccc;
+	color: #333;
+	font-size: 14px;
+	padding: 8px 12px;
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+.stealthguard-clear:hover {
+	background-color: #e6e6e6;
+}
+
+.stealthguard-input-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.stealthguard-input-group label {
+	margin-bottom: 5px;
+}
+
+.stealthguard-input-group .stealthguard-field input,
+.stealthguard-input-group .stealthguard-field select {
+	width: 100%;
+}
+
+.stealthguard-checkbox {
+	display: flex;
+	align-items: center;
+	margin-bottom: 15px;
+}
+
+.stealthguard-checkbox input[type="checkbox"] {
+	margin-right: 10px;
+	width: 18px;
+	height: 18px;
+}
+
+.stealthguard-settings-save {
+	margin-top: 20px;
+}

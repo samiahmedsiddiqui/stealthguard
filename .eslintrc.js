@@ -1,10 +1,10 @@
 module.exports = {
-  "root": true,
-  "env": {
-    "browser": true
-  },
-  "extends": "plugin:@wordpress/eslint-plugin/recommended",
-  "globals": {
-    "wpApiSettings": true
-  }
+	"root": true,
+	"env": {
+		"browser": true
+	},
+	"extends": "plugin:@wordpress/eslint-plugin/recommended",
+	"globals": {
+		"StealthGuardSettings": true
+	}
 };

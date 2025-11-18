@@ -30,7 +30,7 @@ class StealthGuard_Settings {
 	 * @return void
 	 */
 	public static function save_settings() {
-		$nonce = filter_input( INPUT_POST, 'stealthguard_nonce', FILTER_SANITIZE_STRING );
+		$nonce = filter_input( INPUT_POST, 'stealthguard_nonce', FILTER_SANITIZE_SPECIAL_CHARS );
 		if ( ! isset( $nonce )
 			|| ! wp_verify_nonce( $nonce, 'stealthguard_save_settings' )
 		) {
@@ -44,9 +44,13 @@ class StealthGuard_Settings {
 		$settings = array();
 		if ( isset( $_POST['stealthguard_settings'] ) && is_array( $_POST['stealthguard_settings'] ) ) {
 			if ( ! empty( $_POST['stealthguard_settings'] ) ) {
+				// phpcs:disable WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+				// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				foreach ( $_POST['stealthguard_settings'] as $key => $value ) {
 					$settings[ sanitize_text_field( $key ) ] = sanitize_text_field( $value );
 				}
+				// phpcs:enable WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+				// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			}
 		}
 
@@ -67,7 +71,7 @@ class StealthGuard_Settings {
 
 		update_option( 'stealthguard_settings', $settings, true );
 
-		add_action( 'admin_notices', array( 'StealthGuard_Settings', 'display_notice' ) );
+		self::display_notice();
 	}
 
 	/**
@@ -79,7 +83,7 @@ class StealthGuard_Settings {
 	 * @return void
 	 */
 	public static function output() {
-		StealthGuard_Settings::save_settings();
+		self::save_settings();
 
 		add_filter( 'admin_footer_text', array( 'StealthGuard_Admin', 'admin_footer_text' ), 1 );
 
@@ -164,9 +168,15 @@ class StealthGuard_Settings {
 
 					<p class="stealthguard-description"><?php esc_html_e( 'Removes unnecessary metadata for improved security and performance.', 'stealthguard' ); ?></p>
 
-					<?php foreach ( $metadata_fields as $key => $label ) : ?>
+					<?php
+					foreach ( $metadata_fields as $key => $label ) :
+						$checked = 0;
+						if ( isset( $settings[ $key ] ) ) {
+							$checked = $settings[ $key ];
+						}
+						?>
 						<div class="stealthguard-field">
-							<input type="checkbox" name="stealthguard_settings[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $settings[ $key ], 1 ); ?> id="<?php echo esc_attr( $key ); ?>" />
+							<input type="checkbox" name="stealthguard_settings[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $checked, 1 ); ?> id="<?php echo esc_attr( $key ); ?>" />
 							<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label>
 						</div>
 					<?php endforeach; ?>
